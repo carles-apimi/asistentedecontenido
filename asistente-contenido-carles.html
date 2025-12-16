@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asistente de Contenido - SER-HACER-LOGRAR</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in { animation: fadeIn 0.3s ease-out; }
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .typing-indicator span {
+            animation: blink 1.4s infinite;
+        }
+        .typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+        .typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes blink {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 1; }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <div class="max-w-6xl mx-auto p-4 sm:p-6">
+        <!-- Header -->
+        <div class="gradient-bg text-white rounded-2xl p-8 mb-6 shadow-xl">
+            <h1 class="text-3xl sm:text-4xl font-bold mb-2">🎬 Asistente de Contenido</h1>
+            <p class="text-lg opacity-90">Tu libro "La Guía Definitiva del Crecimiento Personal" transformando videos en mensajes de impacto</p>
+            <div class="mt-4 flex flex-wrap gap-2">
+                <span class="bg-white/20 px-3 py-1 rounded-full text-sm">SER</span>
+                <span class="bg-white/20 px-3 py-1 rounded-full text-sm">HACER</span>
+                <span class="bg-white/20 px-3 py-1 rounded-full text-sm">LOGRAR</span>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Left Panel - Input -->
+            <div class="lg:col-span-2 space-y-6">
+                <!-- Step 1: Describe tu video -->
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center text-purple-600 font-bold">1</div>
+                        <h2 class="text-xl font-bold text-gray-800">Describe tu video épico</h2>
+                    </div>
+                    <textarea 
+                        id="videoDescription" 
+                        class="w-full h-32 p-4 border-2 border-gray-200 rounded-lg focus:border-purple-500 focus:outline-none resize-none"
+                        placeholder="Ejemplo: 'Estoy en bici con un amigo subiendo una montaña en invierno, hay nieve, vamos motivados charlando...'"></textarea>
+                    
+                    <div class="mt-4 grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Duración del video</label>
+                            <select id="duration" class="w-full p-3 border-2 border-gray-200 rounded-lg focus:border-purple-500 focus:outline-none">
+                                <option value="60">60 segundos</option>
+                                <option value="75">75 segundos</option>
+                                <option value="90">90 segundos</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Plataforma</label>
+                            <select id="platform" class="w-full p-3 border-2 border-gray-200 rounded-lg focus:border-purple-500 focus:outline-none">
+                                <option value="ambas">Instagram + TikTok</option>
+                                <option value="instagram">Solo Instagram</option>
+                                <option value="tiktok">Solo TikTok</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button 
+                        onclick="generateIdeas()" 
+                        class="mt-6 w-full gradient-bg text-white py-4 rounded-lg font-semibold hover:opacity-90 transition-all transform hover:scale-105">
+                        ✨ Generar Ideas de Contenido
+                    </button>
+                </div>
+
+                <!-- Step 2: Ideas generadas -->
+                <div id="ideasSection" class="bg-white rounded-xl shadow-lg p-6 hidden">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center text-green-600 font-bold">2</div>
+                        <h2 class="text-xl font-bold text-gray-800">Ideas conectadas con tu metodología</h2>
+                    </div>
+                    <div id="ideasContent" class="space-y-3"></div>
+                </div>
+
+                <!-- Step 3: Guión final -->
+                <div id="scriptSection" class="bg-white rounded-xl shadow-lg p-6 hidden">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 font-bold">3</div>
+                        <h2 class="text-xl font-bold text-gray-800">Tu guión para teleprompter</h2>
+                    </div>
+                    <div id="scriptContent" class="bg-gray-50 p-6 rounded-lg border-2 border-gray-200"></div>
+                    <div class="mt-4 flex gap-3">
+                        <button 
+                            onclick="copyScript()" 
+                            class="flex-1 bg-blue-500 text-white py-3 rounded-lg font-semibold hover:bg-blue-600 transition-all">
+                            📋 Copiar Guión
+                        </button>
+                        <button 
+                            onclick="downloadScript()" 
+                            class="flex-1 bg-green-500 text-white py-3 rounded-lg font-semibold hover:bg-green-600 transition-all">
+                            💾 Descargar TXT
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel - Info -->
+            <div class="space-y-6">
+                <!-- Tu metodología -->
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <h3 class="text-lg font-bold text-gray-800 mb-4">📖 Tu Metodología</h3>
+                    <div class="space-y-3">
+                        <div class="bg-purple-50 p-4 rounded-lg">
+                            <h4 class="font-bold text-purple-700 mb-2">SER (¿Por qué?)</h4>
+                            <p class="text-sm text-gray-600">Autoconocimiento, Autoestima, Inteligencia Emocional, Empatía, Responsabilidad, Curiosidad, Creatividad, Resiliencia, Autodisciplina, Pasión</p>
+                        </div>
+                        <div class="bg-blue-50 p-4 rounded-lg">
+                            <h4 class="font-bold text-blue-700 mb-2">HACER (¿Cómo?)</h4>
+                            <p class="text-sm text-gray-600">Necesidades, Hábitos, Salud Física, Relaciones, Pausas, Proceso, Salud Financiera, Invertir en tu Ser</p>
+                        </div>
+                        <div class="bg-green-50 p-4 rounded-lg">
+                            <h4 class="font-bold text-green-700 mb-2">LOGRAR (¿Qué?)</h4>
+                            <p class="text-sm text-gray-600">Sistema LOGRAR para alcanzar objetivos concretos</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tu estilo -->
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <h3 class="text-lg font-bold text-gray-800 mb-4">🎯 Tu Estilo</h3>
+                    <ul class="space-y-2 text-sm text-gray-700">
+                        <li class="flex items-start gap-2">
+                            <span class="text-purple-500">✓</span>
+                            <span><strong>Conversacional cercano</strong> con toque inspirador</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-purple-500">✓</span>
+                            <span><strong>60-90 segundos</strong> de contenido denso</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-purple-500">✓</span>
+                            <span><strong>Videos épicos</strong> con mensaje profundo</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="text-purple-500">✓</span>
+                            <span><strong>Voz en OFF</strong> que da contexto y valor</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Tips rápidos -->
+                <div class="bg-gradient-to-br from-yellow-50 to-orange-50 rounded-xl shadow-lg p-6 border-2 border-yellow-200">
+                    <h3 class="text-lg font-bold text-gray-800 mb-3">💡 Tips Rápidos</h3>
+                    <ul class="space-y-2 text-sm text-gray-700">
+                        <li>• Sé específico al describir tu video</li>
+                        <li>• Menciona emociones que transmite</li>
+                        <li>• Indica si hay diálogo o música</li>
+                        <li>• Cuanto más detalle, mejor conexión</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Contenido del libro y metodología
+        const metodologia = {
+            SER: {
+                titulo: "SER (¿Por qué?)",
+                conceptos: [
+                    "Autoconocimiento - Conoce tus valores, fortalezas y áreas de mejora",
+                    "Autoestima - Acéptate y construye desde la confianza en ti mismo",
+                    "Inteligencia Emocional - Gestiona tus emociones y las de los demás",
+                    "Empatía - Conecta profundamente con quienes te rodean",
+                    "Responsabilidad - Toma control de tu vida y decisiones",
+                    "Curiosidad - Mantén la mente abierta al aprendizaje constante",
+                    "Creatividad - Encuentra soluciones únicas a los desafíos",
+                    "Resiliencia - Supera obstáculos y crece a través de la adversidad",
+                    "Autodisciplina - Mantén el rumbo incluso cuando es difícil",
+                    "Pasión - Conecta con lo que realmente te mueve"
+                ]
+            },
+            HACER: {
+                titulo: "HACER (¿Cómo?)",
+                conceptos: [
+                    "Atender Necesidades - Cuida los pilares básicos de tu bienestar",
+                    "Crear Hábitos - Construye rutinas que te acerquen a tus metas",
+                    "Cuidar Salud Física - Tu cuerpo es el vehículo de tu crecimiento",
+                    "Relaciones de Calidad - Rodéate de personas que suman",
+                    "Pausas de Calidad - Descansa para rendir mejor",
+                    "Disfrutar el Proceso - El camino es tan importante como el destino",
+                    "Salud Financiera - Gestiona tus recursos con inteligencia",
+                    "Invertir en tu Ser - Dedica tiempo a tu desarrollo personal"
+                ]
+            },
+            LOGRAR: {
+                titulo: "LOGRAR (¿Qué?)",
+                conceptos: [
+                    "Sistema LOGRAR - Metodología estructurada para alcanzar objetivos",
+                    "Define metas claras y específicas",
+                    "Crea un plan de acción realista",
+                    "Mide tu progreso constantemente",
+                    "Ajusta según resultados y aprendizajes"
+                ]
+            }
+        };
+
+        const mensajesInspiracionales = [
+            "El crecimiento comienza cuando decides que mereces más",
+            "Cada momento épico es una oportunidad para inspirar",
+            "Tu historia puede cambiar la vida de alguien más",
+            "La zona de confort es hermosa, pero nada crece ahí",
+            "No se trata solo del destino, sino de quién te conviertes en el camino",
+            "Las pequeñas acciones diarias crean grandes transformaciones",
+            "Tu mejor versión está esperando al otro lado del miedo"
+        ];
+
+        let selectedIdeaIndex = -1;
+        let currentIdeas = [];
+
+        async function generateIdeas() {
+            const description = document.getElementById('videoDescription').value.trim();
+            
+            if (!description) {
+                alert('Por favor describe tu video primero');
+                return;
+            }
+
+            const duration = document.getElementById('duration').value;
+            const platform = document.getElementById('platform').value;
+
+            // Mostrar loading
+            const ideasSection = document.getElementById('ideasSection');
+            const ideasContent = document.getElementById('ideasContent');
+            ideasSection.classList.remove('hidden');
+            ideasSection.classList.add('fade-in');
+            
+            ideasContent.innerHTML = `
+                <div class="flex items-center justify-center py-8">
+                    <div class="typing-indicator flex gap-2">
+                        <span class="w-3 h-3 bg-purple-500 rounded-full"></span>
+                        <span class="w-3 h-3 bg-purple-500 rounded-full"></span>
+                        <span class="w-3 h-3 bg-purple-500 rounded-full"></span>
+                    </div>
+                    <span class="ml-3 text-gray-600">Conectando con tu metodología...</span>
+                </div>
+            `;
+
+            // Scroll suave
+            setTimeout(() => {
+                ideasSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, 100);
+
+            try {
+                const response = await fetch("https://api.anthropic.com/v1/messages", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify({
+                        model: "claude-sonnet-4-20250514",
+                        max_tokens: 1000,
+                        messages: [{
+                            role: "user",
+                            content: `Eres Carles Martínez-Illescas, autor del libro "La Guía Definitiva del Crecimiento Personal" con tu metodología SER-HACER-LOGRAR.
+
+Tu metodología:
+- SER (¿Por qué?): Autoconocimiento, Autoestima, Inteligencia Emocional, Empatía, Responsabilidad, Curiosidad, Creatividad, Resiliencia, Autodisciplina, Pasión
+- HACER (¿Cómo?): Atender Necesidades, Crear Hábitos, Salud Física, Relaciones de Calidad, Pausas de Calidad, Disfrutar el Proceso, Salud Financiera, Invertir en tu Ser
+- LOGRAR (¿Qué?): Sistema LOGRAR para objetivos concretos
+
+Un creador de contenido describe este video épico: "${description}"
+
+Duración objetivo: ${duration} segundos
+Plataforma: ${platform}
+
+Tu tarea: Genera exactamente 5 ideas de contenido que conecten este video con tu metodología SER-HACER-LOGRAR. Cada idea debe:
+1. Conectar con un concepto específico de tu libro
+2. Transformar el video épico en mensaje de crecimiento personal
+3. Ser conversacional, cercano e inspirador (tu estilo)
+4. Funcionar como voz en OFF para el video
+
+Responde SOLO en este formato JSON (sin markdown, sin explicaciones adicionales):
+{
+  "ideas": [
+    {
+      "concepto": "Nombre del concepto de tu metodología",
+      "bloque": "SER/HACER/LOGRAR",
+      "titulo": "Título pegadizo del mensaje (6-8 palabras)",
+      "enfoque": "Descripción breve de cómo conectar video con concepto (1 frase)",
+      "hook": "Primera frase para captar atención (conversacional e impactante)"
+    }
+  ]
+}`
+                        }]
+                    })
+                });
+
+                const data = await response.json();
+                let textResponse = data.content.find(item => item.type === "text")?.text || "";
+                
+                // Limpiar respuesta
+                textResponse = textResponse.replace(/```json|```/g, "").trim();
+                const parsedData = JSON.parse(textResponse);
+                currentIdeas = parsedData.ideas;
+
+                // Mostrar ideas
+                displayIdeas(currentIdeas);
+
+            } catch (error) {
+                console.error("Error:", error);
+                ideasContent.innerHTML = `
+                    <div class="bg-red-50 border-2 border-red-200 rounded-lg p-4">
+                        <p class="text-red-700 font-semibold">Error al generar ideas</p>
+                        <p class="text-sm text-red-600 mt-2">Por favor intenta de nuevo o describe tu video con más detalle.</p>
+                    </div>
+                `;
+            }
+        }
+
+        function displayIdeas(ideas) {
+            const ideasContent = document.getElementById('ideasContent');
+            
+            const bloqueColors = {
+                'SER': 'purple',
+                'HACER': 'blue',
+                'LOGRAR': 'green'
+            };
+
+            ideasContent.innerHTML = ideas.map((idea, index) => {
+                const color = bloqueColors[idea.bloque] || 'gray';
+                return `
+                    <div class="border-2 border-gray-200 rounded-lg p-4 hover:border-${color}-400 transition-all cursor-pointer transform hover:scale-102" onclick="selectIdea(${index})">
+                        <div class="flex items-start justify-between mb-2">
+                            <div class="flex items-center gap-2">
+                                <span class="bg-${color}-100 text-${color}-700 px-3 py-1 rounded-full text-xs font-bold">${idea.bloque}</span>
+                                <span class="text-xs text-gray-500">${idea.concepto}</span>
+                            </div>
+                        </div>
+                        <h4 class="font-bold text-gray-800 mb-2">${idea.titulo}</h4>
+                        <p class="text-sm text-gray-600 mb-2">${idea.enfoque}</p>
+                        <div class="bg-gray-50 p-3 rounded border-l-4 border-${color}-400">
+                            <p class="text-sm italic text-gray-700">"${idea.hook}"</p>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            ideasContent.innerHTML += `
+                <p class="text-center text-sm text-gray-500 mt-4">👆 Haz clic en la idea que más te guste para generar el guión completo</p>
+            `;
+        }
+
+        async function selectIdea(index) {
+            selectedIdeaIndex = index;
+            const selectedIdea = currentIdeas[index];
+            const description = document.getElementById('videoDescription').value;
+            const duration = document.getElementById('duration').value;
+
+            // Mostrar sección de guión con loading
+            const scriptSection = document.getElementById('scriptSection');
+            const scriptContent = document.getElementById('scriptContent');
+            scriptSection.classList.remove('hidden');
+            scriptSection.classList.add('fade-in');
+            
+            scriptContent.innerHTML = `
+                <div class="flex items-center justify-center py-8">
+                    <div class="typing-indicator flex gap-2">
+                        <span class="w-3 h-3 bg-blue-500 rounded-full"></span>
+                        <span class="w-3 h-3 bg-blue-500 rounded-full"></span>
+                        <span class="w-3 h-3 bg-blue-500 rounded-full"></span>
+                    </div>
+                    <span class="ml-3 text-gray-600">Escribiendo tu guión personalizado...</span>
+                </div>
+            `;
+
+            setTimeout(() => {
+                scriptSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, 100);
+
+            try {
+                const response = await fetch("https://api.anthropic.com/v1/messages", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify({
+                        model: "claude-sonnet-4-20250514",
+                        max_tokens: 1500,
+                        messages: [{
+                            role: "user",
+                            content: `Eres Carles Martínez-Illescas creando contenido para tu marca personal.
+
+Video descrito: "${description}"
+Duración objetivo: ${duration} segundos (aproximadamente ${Math.floor(duration * 2.5)} palabras)
+
+Idea seleccionada:
+- Concepto: ${selectedIdea.concepto} (${selectedIdea.bloque})
+- Título: ${selectedIdea.titulo}
+- Enfoque: ${selectedIdea.enfoque}
+- Hook inicial: ${selectedIdea.hook}
+
+IMPORTANTE - Tu estilo de voz en OFF:
+- Conversacional y cercano (como hablarías con un amigo)
+- Inspirador pero genuino (sin caer en clichés motivacionales)
+- Usa "tú" para conectar directamente
+- Frases cortas y contundentes
+- Mezcla reflexión con acción
+- Conecta la imagen épica del video con el mensaje profundo
+
+Estructura del guión (${duration}seg):
+1. Hook (primeros 5-7seg): Captura atención inmediata
+2. Desarrollo (40-60seg): Conecta video con concepto, comparte reflexión personal
+3. Llamada a la acción (últimos 10-15seg): Mensaje inspirador + invitación a seguir
+
+El guión debe:
+- Sincronizarse con las imágenes del video
+- Sonar natural como voz en OFF (no como texto leído)
+- Incluir micro-pausas estratégicas [PAUSA]
+- Terminar con algo memorable
+
+Responde SOLO con el texto del guión, listo para teleprompter. Sin introducciones, sin formato markdown, solo el guión puro.`
+                        }]
+                    })
+                });
+
+                const data = await response.json();
+                const script = data.content.find(item => item.type === "text")?.text || "";
+                
+                displayScript(script, selectedIdea);
+
+            } catch (error) {
+                console.error("Error:", error);
+                scriptContent.innerHTML = `
+                    <div class="bg-red-50 border-2 border-red-200 rounded-lg p-4">
+                        <p class="text-red-700 font-semibold">Error al generar el guión</p>
+                        <p class="text-sm text-red-600 mt-2">Por favor intenta de nuevo.</p>
+                    </div>
+                `;
+            }
+        }
+
+        let currentScript = '';
+        let currentScriptIdea = null;
+
+        function displayScript(script, idea) {
+            currentScript = script;
+            currentScriptIdea = idea;
+            
+            const scriptContent = document.getElementById('scriptContent');
+            const bloqueColors = {
+                'SER': 'purple',
+                'HACER': 'blue',
+                'LOGRAR': 'green'
+            };
+            const color = bloqueColors[idea.bloque];
+
+            scriptContent.innerHTML = `
+                <div class="mb-4 flex items-center gap-2">
+                    <span class="bg-${color}-100 text-${color}-700 px-3 py-1 rounded-full text-sm font-bold">${idea.bloque}: ${idea.concepto}</span>
+                </div>
+                <div class="prose prose-lg max-w-none">
+                    <p class="whitespace-pre-line text-gray-800 leading-relaxed" id="finalScript">${script}</p>
+                </div>
+                <div class="mt-4 p-4 bg-blue-50 border-l-4 border-blue-400 rounded">
+                    <p class="text-sm text-blue-800">
+                        <strong>💡 Tip de grabación:</strong> Lee con naturalidad, respeta las pausas [PAUSA] y deja que las imágenes épicas del video complementen tu mensaje.
+                    </p>
+                </div>
+                
+                <!-- CTA Section -->
+                <div class="mt-6 p-6 bg-gradient-to-br from-orange-50 to-red-50 rounded-lg border-2 border-orange-200">
+                    <h4 class="font-bold text-gray-800 mb-3">🎯 ¿Quieres añadir un Call to Action?</h4>
+                    <p class="text-sm text-gray-600 mb-4">Añade una presentación breve y efectiva al final para motivar a la gente a seguirte o comprar tu libro</p>
+                    <div class="grid grid-cols-2 gap-3">
+                        <button 
+                            onclick="addCTA('seguir')" 
+                            class="bg-purple-500 text-white py-3 px-4 rounded-lg font-semibold hover:bg-purple-600 transition-all transform hover:scale-105">
+                            📱 Seguirme
+                        </button>
+                        <button 
+                            onclick="addCTA('libro')" 
+                            class="bg-green-500 text-white py-3 px-4 rounded-lg font-semibold hover:bg-green-600 transition-all transform hover:scale-105">
+                            📖 Comprar libro
+                        </button>
+                    </div>
+                    <button 
+                        onclick="addCTA('ambos')" 
+                        class="mt-3 w-full bg-orange-500 text-white py-3 px-4 rounded-lg font-semibold hover:bg-orange-600 transition-all">
+                        ⚡ Ambos (seguir + libro)
+                    </button>
+                </div>
+            `;
+        }
+
+        async function addCTA(tipo) {
+            const scriptContent = document.getElementById('scriptContent');
+            
+            // Mostrar loading
+            const bloqueColors = {
+                'SER': 'purple',
+                'HACER': 'blue',
+                'LOGRAR': 'green'
+            };
+            const color = bloqueColors[currentScriptIdea.bloque];
+            
+            scriptContent.innerHTML = `
+                <div class="mb-4 flex items-center gap-2">
+                    <span class="bg-${color}-100 text-${color}-700 px-3 py-1 rounded-full text-sm font-bold">${currentScriptIdea.bloque}: ${currentScriptIdea.concepto}</span>
+                </div>
+                <div class="flex items-center justify-center py-8">
+                    <div class="typing-indicator flex gap-2">
+                        <span class="w-3 h-3 bg-orange-500 rounded-full"></span>
+                        <span class="w-3 h-3 bg-orange-500 rounded-full"></span>
+                        <span class="w-3 h-3 bg-orange-500 rounded-full"></span>
+                    </div>
+                    <span class="ml-3 text-gray-600">Generando tu Call to Action...</span>
+                </div>
+            `;
+
+            try {
+                let ctaPrompt = '';
+                
+                if (tipo === 'seguir') {
+                    ctaPrompt = 'Un CTA breve (5-8 segundos) para que te sigan en redes sociales. Debe incluir tu nombre (Carles Martínez-Illescas) y mencionar que compartes contenido de crecimiento personal. Tono: cercano y auténtico.';
+                } else if (tipo === 'libro') {
+                    ctaPrompt = 'Un CTA breve (5-8 segundos) para que compren tu libro "La Guía Definitiva del Crecimiento Personal" en Amazon. Menciona que es una guía práctica con ejercicios. Tono: inspirador pero directo.';
+                } else if (tipo === 'ambos') {
+                    ctaPrompt = 'Un CTA breve (8-12 segundos) que mencione: 1) Te sigan en redes para más contenido de crecimiento, 2) Que tu libro está disponible en Amazon. Debe fluir natural, no forzado. Tono: conversacional y genuino.';
+                }
+
+                const response = await fetch("https://api.anthropic.com/v1/messages", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify({
+                        model: "claude-sonnet-4-20250514",
+                        max_tokens: 500,
+                        messages: [{
+                            role: "user",
+                            content: `Eres Carles Martínez-Illescas creando un Call to Action para el final de tu video.
+
+${ctaPrompt}
+
+IMPORTANTE sobre tu estilo:
+- Súper breve y directo (no más de 2-3 frases cortas)
+- Conversacional como si hablaras a un amigo
+- Sin clichés tipo "no olvides" o "dale like"
+- Genuino y auténtico (tu marca personal es cercana, no vendedora)
+- Que suene natural como cierre del video
+
+Ejemplo de tono que NO quieres: "¡No olvides seguirme y darle like! ¡Te espero en mi Instagram!"
+Ejemplo de tono que SÍ quieres: "Soy Carles, y si esto te resonó, nos vemos en Instagram. Un abrazo."
+
+Responde SOLO con el texto del CTA, listo para añadir al guión. Sin introducciones, sin markdown, solo el CTA puro que se añadirá después del guión principal.`
+                        }]
+                    })
+                });
+
+                const data = await response.json();
+                const cta = data.content.find(item => item.type === "text")?.text || "";
+                
+                // Combinar guión original con CTA
+                const fullScript = currentScript + '\n\n[PAUSA]\n\n' + cta;
+                
+                // Mostrar guión completo
+                displayFinalScriptWithCTA(fullScript, currentScriptIdea, tipo);
+
+            } catch (error) {
+                console.error("Error:", error);
+                scriptContent.innerHTML = `
+                    <div class="bg-red-50 border-2 border-red-200 rounded-lg p-4">
+                        <p class="text-red-700 font-semibold">Error al generar el CTA</p>
+                        <p class="text-sm text-red-600 mt-2">Por favor intenta de nuevo.</p>
+                    </div>
+                `;
+            }
+        }
+
+        function displayFinalScriptWithCTA(fullScript, idea, ctaTipo) {
+            const scriptContent = document.getElementById('scriptContent');
+            const bloqueColors = {
+                'SER': 'purple',
+                'HACER': 'blue',
+                'LOGRAR': 'green'
+            };
+            const color = bloqueColors[idea.bloque];
+
+            const ctaLabels = {
+                'seguir': 'Seguirme',
+                'libro': 'Comprar libro',
+                'ambos': 'Seguir + Libro'
+            };
+
+            scriptContent.innerHTML = `
+                <div class="mb-4 flex items-center gap-2">
+                    <span class="bg-${color}-100 text-${color}-700 px-3 py-1 rounded-full text-sm font-bold">${idea.bloque}: ${idea.concepto}</span>
+                    <span class="bg-orange-100 text-orange-700 px-3 py-1 rounded-full text-sm font-bold">+ CTA: ${ctaLabels[ctaTipo]}</span>
+                </div>
+                <div class="prose prose-lg max-w-none">
+                    <p class="whitespace-pre-line text-gray-800 leading-relaxed" id="finalScript">${fullScript}</p>
+                </div>
+                <div class="mt-4 p-4 bg-green-50 border-l-4 border-green-400 rounded">
+                    <p class="text-sm text-green-800">
+                        <strong>✅ Guión completo con CTA añadido</strong> - Listo para grabar con tu presentación al final.
+                    </p>
+                </div>
+                <div class="mt-4 p-4 bg-blue-50 border-l-4 border-blue-400 rounded">
+                    <p class="text-sm text-blue-800">
+                        <strong>💡 Tip de grabación:</strong> Lee con naturalidad, respeta las pausas [PAUSA] y deja que las imágenes épicas del video complementen tu mensaje.
+                    </p>
+                </div>
+            `;
+        }
+
+        function copyScript() {
+            const scriptText = document.getElementById('finalScript').innerText;
+            navigator.clipboard.writeText(scriptText).then(() => {
+                alert('✅ Guión copiado al portapapeles');
+            });
+        }
+
+        function downloadScript() {
+            const scriptText = document.getElementById('finalScript').innerText;
+            const blob = new Blob([scriptText], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'guion-teleprompter-carles.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        // Mostrar mensaje inspiracional aleatorio al cargar
+        window.addEventListener('load', () => {
+            const randomMessage = mensajesInspiracionales[Math.floor(Math.random() * mensajesInspiracionales.length)];
+            console.log('💜 ' + randomMessage);
+        });
+    </script>
+</body>
+</html>
